@@ -5,7 +5,8 @@
 #       navidrome_songs / navidrome_play
 #
 # 只用普通账号就能过的接口，不做任何改状态的操作（收藏、评分、歌单、scrobble 都没开）。
-# 账号密码在下面两行，和 dsh-jellyfin 一样的存放方式。
+# 账号密码不写在这里：仓库会进 git。实际的值在 ~/.dsh/profiles/qqbot/cordis.patch.yml
+# 里用 `- id: dsh-navidrome` 的 config 覆盖，这个文件只留默认值。
 - insert:
     - id: dsh-navidrome
       name: 'dsh-navidrome'
