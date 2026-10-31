@@ -1,6 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { NavidromeClient, NavidromeError, songSummary, albumSummary, artistSummary, mmss } from '../lib/nd.js';
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import {
+  NavidromeClient,
+  NavidromeError,
+  readCredentialFile,
+  songSummary,
+  albumSummary,
+  artistSummary,
+  mmss,
+} from '../lib/nd.js';
 
 test('songSummary 压出能播能认的字段', () => {
   const s = songSummary({
@@ -70,4 +81,25 @@ test('没配账号密码时取 URL 要明确报错', () => {
 test('连不上时给的是人话', async () => {
   const c = new NavidromeClient({ baseUrl: 'http://127.0.0.1:1', username: 'u', password: 'p', timeoutMs: 2000 });
   await assert.rejects(() => c.request('ping'), /连不上 Navidrome/);
+});
+
+test('readCredentialFile 读两行，缺文件不炸', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ndcred-'));
+  const f = join(dir, 'cred.txt');
+  writeFileSync(f, 'myuser\nmy pass\r\n');
+  const c = new NavidromeClient({ baseUrl: 'https://nd.example', credentialFile: f });
+  assert.equal(c.username, 'myuser');
+  assert.equal(c.password, 'my pass');
+  assert.equal(readCredentialFile(join(dir, 'nope.txt')).username, undefined);
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test('配置里显式给的账号优先于凭据文件', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ndcred2-'));
+  const f = join(dir, 'cred.txt');
+  writeFileSync(f, 'fileuser\nfilepass\n');
+  const c = new NavidromeClient({ username: 'cfguser', credentialFile: f });
+  assert.equal(c.username, 'cfguser');
+  assert.equal(c.password, 'filepass');
+  rmSync(dir, { recursive: true, force: true });
 });
