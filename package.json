@@ -1,0 +1,32 @@
+{
+  "name": "dsh-navidrome",
+  "version": "0.1.0",
+  "description": "Navidrome (Subsonic API) for DSH: search songs/albums/artists, browse libraries and album lists, fetch playable stream and cover URLs",
+  "type": "module",
+  "main": "lib/index.js",
+  "files": [
+    "lib/**/*",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "navidrome",
+    "subsonic",
+    "music"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "*",
+    "@deepseek-ai/dsh-tools": "*"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
