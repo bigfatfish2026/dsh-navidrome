@@ -61,3 +61,10 @@ getRandomSongs、getSongsByGenre、getGenres、getLyrics、stream、getCoverArt�
         password: ''
         timeoutMs: 12000
 ```
+
+## 凭据
+
+统一放在 `~/.dsh/.env`（KEY=VALUE，0600），插件里只写 `credentialFile` 指过去。
+本插件用的键：`NAVIDROME_USER` / `NAVIDROME_PASS`。
+
+老的两行格式「第一行用户名、第二行密码」仍然认，但不再是主通道。
