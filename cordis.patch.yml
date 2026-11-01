@@ -12,6 +12,7 @@
       name: 'dsh-navidrome'
       config:
         baseUrl: https://nd.cerallin.top
+        credentialFile: ~/.dsh/credentials/navidrome.env
         username: ''
         password: ''
         timeoutMs: 12000
