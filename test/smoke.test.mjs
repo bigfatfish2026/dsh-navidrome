@@ -74,7 +74,13 @@ test('baseUrl 结尾斜杠会被吃掉', () => {
 });
 
 test('没配账号密码时取 URL 要明确报错', () => {
-  const c = new NavidromeClient({ baseUrl: 'https://nd.example', username: '', password: '' });
+  // 必须指到不存在的凭据文件：默认路径在本机会读到真凭据，那样这条永远不触发
+  const c = new NavidromeClient({
+    baseUrl: 'https://nd.example',
+    username: '',
+    password: '',
+    credentialFile: join(tmpdir(), 'nd-no-such-cred.env'),
+  });
   assert.throws(() => c.buildUrl('ping'), (err) => err instanceof NavidromeError && /没配账号密码/.test(err.message));
 });
 

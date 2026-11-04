@@ -15,6 +15,66 @@
 | `navidrome_songs` | 随机抽几首，或按流派取 |
 | `navidrome_play` | 取 stream 直链和封面直链，可选歌词、转码码率与格式 |
 
+## 输出格式
+
+所有列举类工具都是**一行一条：类型 + id + 标题**。不是 JSON——这些文本要在 QQ 和浏览器里直接看；
+但 id 必须在，因为 `navidrome_play` 只吃 id，没有 id 就等于「搜到了也点不了」。
+
+类型列宽 7（`song` 补 3 个空格、`album` 2 个、`artist` 1 个），所以 id 那一列是齐的；
+要取 id，按空格切开取**第二个字段**就行。
+
+```
+song   1CqeqbNyN1oEb4dtPda6YO  鳥の詩 - Lia（AIR Original SoundTrack · 6:08 · flac 977kbps）
+album  1tMiaIRNql6POqNNQFBUJw  AIR Original SoundTrack - Various Artists（37 首 · 108 分 · 2000 · Soundtrack）
+artist 2TuV78S6uniNH1geJUzfzk  Lia（1 张）
+```
+
+2026-11-04 真机抓的原文（Navidrome 0.64.2）：
+
+`navidrome_search({ query: "鳥の詩" })`
+
+```
+搜「鳥の詩」：5 首歌 · 0 张专辑 · 0 个艺人
+song   1CqeqbNyN1oEb4dtPda6YO  鳥の詩 - Lia（AIR Original SoundTrack · 6:08 · flac 977kbps）
+song   5Oia6v1rLMJ6Jd3BcVQW8w  鳥の詩 - Lia（KSL Live World 2008 ~Way to the Little Busters! EX~ · 6:20 · flac 973kbps）
+song   0MA6lrXktDVxBncdizQlVq  鳥の詩 - KIYO（Kanon AIR Piano Arrange Album Re-feel · 4:11 · flac 425kbps）
+song   6qTbgqvNDx7qtZm2ilFWn9  鳥の詩 - 髙梨泰輔（AIR 16bit Arrangements · 5:55 · flac 711kbps）
+song   2Y6qkKNf2lRzKxD4FFJTsb  鳥の詩 (off vocal) - 折戸伸治（AIR Original SoundTrack · 6:09 · flac 915kbps）
+```
+
+`navidrome_album({ albumId: "1tMiaIRNql6POqNNQFBUJw" })`（每首不再重复专辑名，只留时长和格式）
+
+```
+album  1tMiaIRNql6POqNNQFBUJw  AIR Original SoundTrack - Various Artists（37 首 · 108 分 · 2000 · Soundtrack）
+song   6dpyxbJS1zOaPUoE6s7Tx9  回想録 - 戸越まごめ（1:28 · flac 514kbps）
+song   14JvhQwzIugS31ehYiVQYz  野道 - 折戸伸治（3:20 · flac 796kbps）
+song   1CqeqbNyN1oEb4dtPda6YO  鳥の詩 - Lia（6:08 · flac 977kbps）
+```
+
+`navidrome_albums({ type: "newest" })`
+
+```
+newest，3 张：
+album  2Y9odEaOvRuTtftc8VB4tn  ぴ - ナナヲアカリ（1 首 · 4 分 · 2026）
+album  0V5Sor7gZomvy7eFxBYa2n  RAY - BUMP OF CHICKEN（15 首 · 78 分 · 2014）
+album  6QqR7hQ4yxSgpWFgcj0Iq6  螺旋 - 9Lana（6 首 · 19 分 · 2026）
+```
+
+`navidrome_play` **只吃 id**，不吃歌名。传歌名进来会当场被挡，不会去问服务器：
+
+```
+取不到播放地址：收到的是「鳥の詩」，这不是 id。navidrome_play 只吃 id，不吃歌名。
+先用 navidrome_search 搜一下，拿到形如「song   1CqeqbNyN1oEb4dtPda6YO  鳥の詩 - Lia」那一行，
+把里面的 id 传进来；列专辑/艺人的工具也一样，每行第二个字段就是 id。
+```
+
+形状像 id 但库里查不到时，主句是自己的话，服务端原话只放括号里备查：
+
+```
+取不到播放地址：id 没对上任何歌/专辑/艺人（服务端最后一次：Navidrome 拒绝：服务端错误（Artist not found））
+先用 navidrome_search 拿到准确的 id，别自己拼。
+```
+
 ## 认证
 
 走 Subsonic 的 token 方式，**明文密码不上链**：
