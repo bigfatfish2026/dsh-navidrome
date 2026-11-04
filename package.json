@@ -1,6 +1,6 @@
 {
   "name": "dsh-navidrome",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Navidrome (Subsonic API) for DSH: search songs/albums/artists, browse libraries and album lists, fetch playable stream and cover URLs",
   "type": "module",
   "main": "lib/index.js",
