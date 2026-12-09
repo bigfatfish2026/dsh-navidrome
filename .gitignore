@@ -1,0 +1,10 @@
+
+# 开源就绪（AGENTS.md 公开仓库审查第 4 条）
+node_modules/
+lib/
+dist/
+logs/
+*.db
+*.sqlite*
+.env
+state/
