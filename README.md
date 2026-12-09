@@ -88,7 +88,7 @@ u=<用户名>&t=md5(密码 + salt)&s=<salt>&v=1.16.1&c=dsh-navidrome&f=json
 
 ## 实测环境
 
-Navidrome 0.64.2（10114574）/ Subsonic 1.16.1 / openSubsonic=true，地址 https://nd.cerallin.top
+Navidrome 0.64.2（10114574）/ Subsonic 1.16.1 / openSubsonic=true，本机地址 `http://localhost:4533`
 
 实测能过的：ping、getMusicFolders、getArtists、getArtist、getAlbumList2、getAlbum、search3、
 getRandomSongs、getSongsByGenre、getGenres、getLyrics、stream、getCoverArt。
@@ -116,7 +116,7 @@ getRandomSongs、getSongsByGenre、getGenres、getLyrics、stream、getCoverArt�
     - id: dsh-navidrome
       name: 'dsh-navidrome'
       config:
-        baseUrl: https://nd.cerallin.top
+        baseUrl: http://localhost:4533
         username: ''
         password: ''
         timeoutMs: 12000

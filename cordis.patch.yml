@@ -11,7 +11,7 @@
     - id: dsh-navidrome
       name: 'dsh-navidrome'
       config:
-        baseUrl: https://nd.cerallin.top
+        baseUrl: http://localhost:4533
         credentialFile: ~/.dsh/credentials/navidrome.env
         username: ''
         password: ''
